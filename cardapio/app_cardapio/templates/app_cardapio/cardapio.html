@@ -1,0 +1,46 @@
+{% load static %} <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Cardápio</title>
+
+    <link rel="stylesheet" href="{% static 'app_cardapio/style.css' %}">
+
+    </head>
+<body>
+
+    <h1>Cardápio do Restaurante</h1>
+
+    {% for categoria_nome, pratos_da_categoria in pratos_por_categoria.items %}
+
+        <section class="categoria-secao">
+
+            <h2 class="categoria-titulo">{{ categoria_nome }}</h2>
+
+            <div class="pratos-container"> 
+                {% for prato in pratos_da_categoria %}
+                    <article class="prato-card"> 
+                        
+                        {% if prato.foto %}
+                        <img src="{{ prato.foto.url }}" alt="Foto do {{ prato.nome }}" class="prato-foto">
+                        {% endif %}
+                        
+                        <h3 class="prato-nome">{{ prato.nome }}</h3>
+
+                        {% if prato.descricao %}
+                            <p class="prato-descricao">{{ prato.descricao }}</p>
+                        {% endif %}
+
+                        <strong class="prato-preco">R$ {{ prato.preco }}</strong>
+
+                    </article>
+                {% endfor %}
+            </div>
+
+        </section>
+
+    {% endfor %}
+
+</body>
+</html>
